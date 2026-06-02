@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Dashboard - InstantFixAR</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand">
+      <h1>InstantFixAR</h1>
+      <p>Dashboard</p>
+    </div>
+
+    <nav class="main-nav">
+      <a href="index.html" class="nav-link">Home</a>
+      <a href="about.html" class="nav-link">About</a>
+      <a href="login.html" class="nav-link">Login / Register</a>
+      <a href="contact.html" class="nav-link">Contact Us</a>
+    </nav>
+  </header>
+
+  <!-- Hero: two large role icons -->
+  <section class="landing-container role-hero" role="region" aria-label="Choose role">
+    <a class="role-card" href="Technician.html" aria-label="Enter as Technician" id="role-Technician">
+      <div class="role-icon-large" aria-hidden="true">
+        <svg class="role-icon-svg" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <!-- person silhouette -->
+          <g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="7" r="3"></circle>
+            <path d="M5 21c1-3 5-5 7-5s6 2 7 5"></path>
+          </g>
+          <!-- pencil overlay (Technician tool) -->
+          <g transform="translate(13,12) scale(0.9)" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 0l2 2L1 6l-2 0 0-2L3 0z"></path>
+            <path d="M1 7l2 2"></path>
+          </g>
+        </svg>
+      </div>
+      <div class="role-label-large">Technician</div>
+    </a>
+
+    <a class="role-card" href="user.html" aria-label="Enter as User" id="role-user">
+      <div class="role-icon-large" aria-hidden="true">
+        <svg class="role-icon-svg" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <!-- person silhouette -->
+          <g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="7" r="3"></circle>
+            <path d="M5 21c1-3 5-5 7-5s6 2 7 5"></path>
+          </g>
+          <!-- camera overlay (user) -->
+          <g transform="translate(13,11) scale(0.9)" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="-1" y="-2" width="6" height="4" rx="0.6"></rect>
+            <circle cx="2" cy="0" r="1"></circle>
+            <path d="M3 -3l1-1"></path>
+          </g>
+        </svg>
+      </div>
+      <div class="role-label-large">User</div>
+    </a>
+  </section>
+
+  <!-- Dashboard card (moved into the first page) -->
+  <main class="dashboard">
+    <div class="card">
+      <h2>Welcome to the Dashboard</h2>
+      <p>Quick links to common pages and actions.</p>
+
+      <div class="buttons">
+        <a class="btn btn-home animated-btn" href="index.html">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" width="18" height="18" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1V9.5z" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Home
+        </a>
+        <a class="btn btn-about animated-btn" href="about.html">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" width="18" height="18" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.2"/><path d="M12 8v4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><path d="M12 16h.01" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          About
+        </a>
+        <a class="btn btn-login animated-btn" href="login.html">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" width="18" height="18" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M15 3H9a2 2 0 0 0-2 2v4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><rect x="9" y="11" width="8" height="9" rx="2" stroke="currentColor" stroke-width="1.2"/><path d="M16 16h-4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+          Login / Register
+        </a>
+        <a class="btn secondary btn-contact animated-btn" href="contact.html">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" width="18" height="18" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M21 8v8a2 2 0 0 1-2 2H5l-2 2V8a2 2 0 0 1 2-2h16a0 0 0 0 1 0 0z" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Contact Us
+        </a>
+        <a class="btn animated-btn" href="newpage.html">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" width="18" height="18" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2" stroke="currentColor" stroke-width="1.2"/></svg>
+          New Page
+        </a>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <small>InstantFixAR — remote guidance dashboard</small>
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      function genRoom() {
+        // 6 char alphanumeric uppercase code
+        return Math.random().toString(36).slice(2,8).toUpperCase();
+      }
+
+      const TechnicianCard = document.getElementById('role-Technician');
+      const userCard = document.getElementById('role-user');
+
+      if (TechnicianCard) {
+        TechnicianCard.addEventListener('click', (e) => {
+          e.preventDefault();
+          const room = genRoom();
+          // Redirect to join page as Technician and auto-join
+          window.location.href = `index.html?room=${encodeURIComponent(room)}&role=Technician&autoJoin=1`;
+        });
+      }
+
+      if (userCard) {
+        userCard.addEventListener('click', (e) => {
+          e.preventDefault();
+          // Open the user join flow (pre-select user role)
+          window.location.href = `index.html?role=user`;
+        });
+      }
+    });
+  </script>
+
+</body>
+</html>

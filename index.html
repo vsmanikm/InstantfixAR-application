@@ -1,0 +1,141 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>InstantFixAR</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand">
+      <h1>InstantFixAR</h1>
+      <p>Web-based remote assistance with AR-style annotations</p>
+    </div>
+
+    <nav class="main-nav">
+      <a href="index.html" class="nav-link home">Home</a>
+      <a href="about.html" class="nav-link about">About</a>
+      <a href="login.html" class="nav-link login">Login / Register</a>
+      <a href="contact.html" class="nav-link contact">Contact Us</a>
+    </nav>
+  </header>
+
+  <section id="join-section">
+    <div class="card">
+<div class="room-row">
+  <div class="room-left">
+    <label>Room Code</label>
+    <input id="room" type="text" placeholder="e.g., 12345" />
+  </div>
+
+  <div class="room-right">
+    <a href="technicians.html" class="tech-list-btn">
+      Technicians List
+    </a>
+  </div>
+</div>
+
+
+      <label>Your Role</label>
+      <div class="role-group">
+        <button type="button" class="role-btn active" data-role="user" id="roleUserBtn">
+          <svg class="role-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M12 12c2.761 0 5-2.239 5-5s-2.239-5-5-5-5 2.239-5 5 2.239 5 5 5z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 20c0-3.314 2.686-6 6-6h4c3.314 0 6 2.686 6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span class="role-label">User</span>
+        </button>
+        <button type="button" class="role-btn Technician" data-role="Technician" id="roleTechnicianBtn">
+          <svg class="role-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M12 2v6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 8l6 6 6-6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 20h16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span class="role-label">Technician</span>
+        </button>
+        <input type="hidden" id="role" value="user" />
+      </div>
+
+      <button id="joinBtn">Join Room</button>
+      <div id="status"></div>
+    </div>
+  </section>
+
+  <section id="call-section" class="hidden">
+    <div class="videos">
+     <div class="video-wrapper">
+      <video id="localVideo" autoplay playsinline muted></video>
+      <video id="remoteVideo" autoplay playsinline></video>
+      <canvas id="overlay" class="overlay"></canvas>
+     </div>
+    </div>
+
+    <div class="toolbar" id="drawToolbar">
+      <span>Annotation tools (Technician only)</span>
+      <label>Color
+        <input type="color" id="colorPicker" value="#ff0000" />
+      </label>
+      <label>Width
+        <input type="range" id="widthPicker" min="2" max="16" value="5" />
+      </label>
+      <button id="undoBtn">Undo</button>
+      <button id="clearBtn">Clear</button>
+      <!-- Text messaging for Technician -> user -->
+      <input id="textMessage" type="text" placeholder="Type a message to the user" style="min-width:220px;" />
+      <button id="sendMsgBtn">Send</button>
+      <button id="clearMsgsBtn" class="btn secondary" title="Clear messages">Clear Messages</button>
+      <button id="viewUserCamBtn" class="btn" title="Request/View user camera">View User Camera</button>
+    </div>
+
+    <div class="controls">
+      <button id="toggleCam">Toggle Camera</button>
+      <button id="toggleMic">Toggle Mic</button>
+    </div>
+    <div id="messages" class="messages" aria-live="polite"></div>
+  </section>
+
+  <footer>
+    <small>Tip: open this page in two browser windows, join the same room with different roles.</small>
+  </footer>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="webrtc.js"></script>
+  <script src="ar-overlay.js"></script>
+  <script src="app.js"></script>
+  <script>
+    rtc.init({
+        localVideo: document.getElementById('localVideo'),
+        remoteVideo: document.getElementById('remoteVideo'),
+        status: document.getElementById('status'),
+        toggleCamBtn: document.getElementById('toggleCamBtn'),
+        toggleMicBtn: document.getElementById('toggleMicBtn'),
+    });
+</script>
+
+  <script>
+    // Prefill logic: read ?room=...&role=...&autoJoin=1 and apply to the join UI
+    (function(){
+      const params = new URLSearchParams(window.location.search);
+      const room = params.get('room');
+      const role = params.get('role');
+      const auto = params.get('autoJoin');
+
+      // Apply after a small timeout so DOM + app.js handlers are ready
+      setTimeout(() => {
+        if (room) {
+          const r = document.getElementById('room');
+          if (r) r.value = room;
+        }
+
+        if (role) {
+          const roleInput = document.getElementById('role');
+          if (roleInput) roleInput.value = role;
+          const roleButtons = document.querySelectorAll('.role-btn');
+          roleButtons.forEach(b => b.classList.toggle('active', b.dataset.role === role));
+        }
+
+        if (auto && role === 'Technician') {
+          // auto-click join to start session for Technician
+          const joinBtn = document.getElementById('joinBtn');
+          if (joinBtn) joinBtn.click();
+        }
+      }, 300);
+    })();
+  </script>
+</body>
+</html>

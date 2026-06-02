@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>InstantFixAR</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand">
+      <h1>InstantFixAR</h1>
+      <p>Remote Augmented Reality Repair Assistance</p>
+    </div>
+
+    <nav class="main-nav">
+      <a href="index.html" class="nav-link">Home</a>
+      <a href="about.html" class="nav-link">About</a>
+      <a href="login.html" class="nav-link">Login / Register</a>
+      <a href="contact.html" class="nav-link">Contact Us</a>
+    </nav>
+  </header>
+  <main class="dashboard">
+  <div class="role-wrapper">
+    <div class="role-card">
+
+      <h2>Choose Your Role</h2>
+      <p>Select how you want to continue</p>
+
+      <div class="role-options">
+
+        <!-- USER -->
+        <a href="index.html?role=user" class="role-box">
+          <div class="role-icon user">👤</div>
+          <div class="role-title">User</div>
+          <div class="role-desc">
+            Get step-by-step AR guidance for repairs
+          </div>
+        </a>
+
+        <!-- Technician -->
+        <a href="index.html?role=Technician&autoJoin=1" class="role-box">
+          <div class="role-icon Technician">🛠️</div>
+          <div class="role-title">Technician</div>
+          <div class="role-desc">
+            Provide professional AR assistance remotely
+          </div>
+        </a>
+
+      </div>
+
+    </div>
+  </div>
+</main>
+
+  <footer>
+    <small>InstantFixAR — remote guidance dashboard</small>
+  </footer>
+</body>
+</html>

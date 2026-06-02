@@ -1,0 +1,102 @@
+<!-- public/role-dashboard.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Select Role – InstantFixAR</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .role-page {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at top, #0f172a, #020617);
+    }
+    .role-card {
+      background: rgba(15, 23, 42, 0.85);
+      backdrop-filter: blur(14px);
+      padding: 40px 50px;
+      border-radius: 18px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+      text-align: center;
+      max-width: 700px;
+      width: 100%;
+    }
+    .role-card h2 {
+      margin-bottom: 8px;
+      color: #e5e7eb;
+    }
+    .role-card p {
+      margin-bottom: 30px;
+      color: #94a3b8;
+    }
+    .role-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 28px;
+    }
+    .role-box {
+      cursor: pointer;
+      padding: 30px 20px;
+      border-radius: 16px;
+      background: linear-gradient(145deg, #0b1220, #111827);
+      border: 1px solid #1f2933;
+      transition: transform .25s ease, box-shadow .25s ease;
+      text-decoration: none;
+    }
+    .role-box:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 18px 40px rgba(0,0,0,.45);
+    }
+    .role-icon {
+      width: 84px;
+      height: 84px;
+      margin: 0 auto 16px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #2563eb, #22c55e);
+      color: #fff;
+      font-size: 36px;
+    }
+    .role-box.Technician .role-icon {
+      background: linear-gradient(135deg, #7c3aed, #ec4899);
+    }
+    .role-title {
+      font-size: 20px;
+      font-weight: 600;
+      color: #e5e7eb;
+      margin-bottom: 6px;
+    }
+    .role-desc {
+      font-size: 14px;
+      color: #9ca3af;
+    }
+  </style>
+</head>
+<body>
+  <div class="role-page">
+    <div class="role-card">
+      <h2>Choose Your Role</h2>
+      <p>Select how you want to continue</p>
+
+      <div class="role-options">
+        <a href="index.html?role=user" class="role-box user">
+          <div class="role-icon">👤</div>
+          <div class="role-title">User</div>
+          <div class="role-desc">
+            Get step-by-step AR guidance for repairs
+          </div>
+        </a>
+      </div>
+
+        <h3 style="margin-top: 20px;">Available Technicians</h3>
+
+        <div id="TechnicianProfiles"></div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

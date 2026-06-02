@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login / Register - InstantFixAR</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand">
+      <h1>InstantFixAR</h1>
+      <p>Account</p>
+    </div>
+    <nav class="main-nav">
+      <a href="index.html" class="nav-link home">Home</a>
+      <a href="about.html" class="nav-link about">About</a>
+      <a href="login.html" class="nav-link login">Login / Register</a>
+      <a href="contact.html" class="nav-link contact">Contact Us</a>
+    </nav>
+  </header>
+
+  <main class="auth-layout">
+
+  <!-- Login card (LEFT) -->
+  <div class="card login-card">
+    <h2>Login</h2>
+
+    <label>Email</label>
+    <input type="email" placeholder="you@example.com" />
+
+    <label>Password</label>
+    <input type="password" />
+
+    <a href="forgot-password.html" class="link-forgot">Forgot password?</a>
+
+    <div class="btn-row">
+      <button class="btn">Login</button>
+      <button class="btn secondary">Register</button>
+    </div>
+  </div>
+
+  <!-- Technician Registration (RIGHT) -->
+  <div class="card Technician-register">
+    <h2>Register as Technician</h2>
+
+    <input type="text" id="techName" placeholder="Full Name" />
+    <select id="techRole">
+      <option>Electrician</option>
+      <option>Plumber</option>
+      <option>Technician</option>
+      <option>Other</option>
+    </select>
+
+    <input type="text" id="techExperience" placeholder="Experience (e.g. 5 years)" />
+    <input type="text" id="techSkills" placeholder="Skills (Wiring, AC repair…)" />
+    <input type="text" id="techContact" placeholder="Contact (optional)" />
+
+    <button onclick="registerTechnician()">Register</button>
+  </div>
+
+</main>
+
+<!-- Registered Technicians -->
+<section class="tech-list-section">
+  <div class="card">
+    <h2>Registered Technicians</h2>
+    <div id="TechnicianList"></div>
+  </div>
+</section>

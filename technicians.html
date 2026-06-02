@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Technicians List</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="brand">
+    <h1>Technicians Directory</h1>
+  </div>
+</header>
+
+<section class="search-section">
+  <input type="text" id="searchInput" placeholder="Search by role..." onkeyup="searchTechnicians()">
+</section>
+
+<section class="tech-grid" id="techGrid">
+
+  <!-- 20 Technician Cards -->
+
+  <!-- CARD TEMPLATE -->
+  <!-- Just change details inside -->
+
+  <div class="tech-card">
+    <img src="profile-icon.png" class="avatar-img">
+    <h3>Ravi Kumar</h3>
+    <p class="role">Electrician</p>
+    <p>6 Years Experience</p>
+    <p>Wiring, AC Repair</p>
+    <div class="tech-actions">
+      <span>📞 9876543210</span>
+      <button onclick="generateRoom()">Room Code</button>
+    </div>
+  </div>
+
+  <div class="tech-card">
+    <img src="profile-icon.png" class="avatar-img">
+    <h3>Suresh Patel</h3>
+    <p class="role">Plumber</p>
+    <p>8 Years Experience</p>
+    <p>Pipeline Installation</p>
+    <div class="tech-actions">
+      <span>📞 9123456780</span>
+      <button onclick="generateRoom()">Room Code</button>
+    </div>
+  </div>
+
+  <!-- Add more below (18 more) -->
+
+  <div class="tech-card"><img src="profile-icon.png" class="avatar-img"><h3>Arjun Reddy</h3><p class="role">AC Technician</p><p>5 Years Experience</p><p>Cooling Systems</p><div class="tech-actions"><span>📞 9001122334</span><button onclick="generateRoom()">Room Code</button></div></div>
+
+  <div class="tech-card"><img src="profile-icon.png" class="avatar-img"><h3>Manoj Singh</h3><p class="role">Industrial Electrician</p><p>10 Years Experience</p><p>Control Panels</p><div class="tech-actions"><span>📞 9988776655</span><button onclick="generateRoom()">Room Code</button></div></div>
+
+  <div class="tech-card"><img src="profile-icon.png" class="avatar-img"><h3>Rajesh Sharma</h3><p class="role">Machine Technician</p><p>7 Years Experience</p><p>CNC Repair</p><div class="tech-actions"><span>📞 9090909090</span><button onclick="generateRoom()">Room Code</button></div></div>
+
+  <div class="tech-card"><img src="profile-icon.png" class="avatar-img"><h3>Vinod Kumar</h3><p class="role">Plumber</p><p>9 Years Experience</p><p>Leak Detection</p><div class="tech-actions"><span>📞 9871234567</span><button onclick="generateRoom()">Room Code</button></div></div>
+
+  <div class="tech-card"><img src="profile-icon.png" class="avatar-img"><h3>Harish Rao</h3><p class="role">Technician</p><p>4 Years Experience</p><p>Home Appliances</p><div class="tech-actions"><span>📞 9786543210</span><button onclick="generateRoom()">Room Code</button></div></div>
+
+  <div class="tech-card"><img src="profile-icon.png" class="avatar-img"><h3>Deepak Verma</h3><p class="role">Solar Technician</p><p>6 Years Experience</p><p>Solar Panel Setup</p><div class="tech-actions"><span>📞 9345678901</span><button onclick="generateRoom()">Room Code</button></div></div>
+
+  <div class="tech-card"><img src="profile-icon.png" class="avatar-img"><h3>Kiran Yadav</h3><p class="role">AC Mechanic</p><p>5 Years Experience</p><p>Split AC Service</p><div class="tech-actions"><span>📞 9234567890</span><button onclick="generateRoom()">Room Code</button></div></div>
+
+  <div class="tech-card"><img src="profile-icon.png" class="avatar-img"><h3>Naveen Kumar</h3><p class="role">Industrial Mechanic</p><p>11 Years Experience</p><p>Heavy Machines</p><div class="tech-actions"><span>📞 9123098765</span><button onclick="generateRoom()">Room Code</button></div></div>
+
+  <div class="tech-card"><img src="profile-icon.png" class="avatar-img"><h3>Ajay Mehta</h3><p class="role">Electrician</p><p>3 Years Experience</p><p>House Wiring</p><div class="tech-actions"><span>📞 9887766554</span><button onclick="generateRoom()">Room Code</button></div></div>
+
+  <div class="tech-card"><img src="profile-icon.png" class="avatar-img"><h3>Santosh Reddy</h3><p class="role">Technician</p><p>6 Years Experience</p><p>TV Repair</p><div class="tech-actions"><span>📞 9000088888</span><button onclick="generateRoom()">Room Code</button></div></div>
+
+  <div class="tech-card"><img src="profile-icon.png" class="avatar-img"><h3>Prakash Nair</h3><p class="role">Plumber</p><p>8 Years Experience</p><p>Bathroom Fittings</p><div class="tech-actions"><span>📞 9870098700</span><button onclick="generateRoom()">Room Code</button></div></div>
+
+  <div class="tech-card"><img src="profile-icon.png" class="avatar-img"><h3>Vikas Jain</h3><p class="role">Industrial Electrician</p><p>9 Years Experience</p><p>Power Systems</p><div class="tech-actions"><span>📞 9012345678</span><button onclick="generateRoom()">Room Code</button></div></div>
+
+  <div class="tech-card"><img src="profile-icon.png" class="avatar-img"><h3>Anil Gupta</h3><p class="role">Machine Operator</p><p>7 Years Experience</p><p>Lathe Machines</p><div class="tech-actions"><span>📞 9345612345</span><button onclick="generateRoom()">Room Code</button></div></div>
+
+  <div class="tech-card"><img src="profile-icon.png" class="avatar-img"><h3>Ramesh Babu</h3><p class="role">Technician</p><p>5 Years Experience</p><p>Home Appliances</p><div class="tech-actions"><span>📞 9000011122</span><button onclick="generateRoom()">Room Code</button></div></div>
+
+  <div class="tech-card"><img src="profile-icon.png" class="avatar-img"><h3>Surya Prakash</h3><p class="role">Solar Expert</p><p>6 Years Experience</p><p>Panel Installation</p><div class="tech-actions"><span>📞 9876501234</span><button onclick="generateRoom()">Room Code</button></div></div>
+
+  <div class="tech-card"><img src="profile-icon.png" class="avatar-img"><h3>Mahesh Rao</h3><p class="role">Electrician</p><p>4 Years Experience</p><p>Wiring & Repair</p><div class="tech-actions"><span>📞 9880012345</span><button onclick="generateRoom()">Room Code</button></div></div>
+
+  <div class="tech-card"><img src="profile-icon.png" class="avatar-img"><h3>Imran Khan</h3><p class="role">Technician</p><p>8 Years Experience</p><p>Industrial Equipment</p><div class="tech-actions"><span>📞 9777001234</span><button onclick="generateRoom()">Room Code</button></div></div>
+
+  <div class="tech-card"><img src="profile-icon.png" class="avatar-img"><h3>Karthik R</h3><p class="role">AC Specialist</p><p>6 Years Experience</p><p>Cooling Systems</p><div class="tech-actions"><span>📞 9888801234</span><button onclick="generateRoom()">Room Code</button></div></div>
+
+</section>
+
+<script>
+function searchTechnicians() {
+  let input = document.getElementById("searchInput").value.toLowerCase();
+  let cards = document.getElementsByClassName("tech-card");
+
+  for (let i = 0; i < cards.length; i++) {
+    let role = cards[i].querySelector(".role").innerText.toLowerCase();
+
+    if (role.includes(input)) {
+      cards[i].style.display = "block";
+      cards[i].style.border = "2px solid #22d3ee";
+    } else {
+      cards[i].style.display = "none";
+    }
+  }
+}
+
+function generateRoom() {
+  const code = Math.floor(10000 + Math.random() * 90000);
+  alert("Room Code Generated: " + code);
+}
+</script>
+
+</body>
+</html>
