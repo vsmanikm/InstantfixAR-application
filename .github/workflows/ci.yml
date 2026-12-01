@@ -31,19 +31,21 @@ jobs:
 
       - name: Validate server JavaScript
         run: node --check server.js
-
       - name: Validate frontend JavaScript
         run: |
-          node --check public/app.js
-          node --check public/webrtc.js
-          node --check public/ar-overlay.js
-          node --check public/technicians.js
+          node --check app.js
+          node --check webrtc.js
+          node --check ar-overlay.js
+          node --check technicians.js
 
       - name: Verify required files
         run: |
-          test -f public/dashboard.html
-          test -f public/index.html
-          test -f public/style.css
+          test -f package.json
+          test -f package-lock.json
+          test -f server.js
+          test -f dashboard.html
+          test -f index.html
+          test -f style.css
 
       - name: CI completed
         run: echo "CI Pipeline completed successfully"
